@@ -1,3 +1,4 @@
+-- Decade bits written by bitmask_to_decades (macros/source/source_metadata/infer_temporal)
 CREATE OR REPLACE MACRO get_decade_mapping() AS TABLE (
     SELECT * FROM (VALUES 
         (0,  2020),

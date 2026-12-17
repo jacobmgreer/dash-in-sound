@@ -1,5 +1,5 @@
 CREATE OR REPLACE MACRO get_origin_mapping() AS TABLE (
-    SELECT * FROM (VALUES 
+    SELECT * FROM (VALUES
         (0,  'english'),
         (1,  'germanic'),
         (2,  'francophone'),
@@ -26,4 +26,10 @@ CREATE OR REPLACE MACRO get_origin_mapping() AS TABLE (
         (23, 'mongolic'),
         (24, 'afroasiatic')
     ) AS t(bit, value)
+);
+
+CREATE OR REPLACE MACRO infer_origin(arr) AS (
+    SELECT list(COALESCE(1::BIGINT << m.bit, 0::BIGINT))
+    FROM unnest(arr) AS t(value)
+    LEFT JOIN get_origin_mapping() m USING (value)
 );

@@ -48,11 +48,13 @@ def _labels_for(prefix_map: pd.DataFrame, source_names: dict, mode: str) -> dict
     return {int(r.bit): str(r.label) for r in prefix_map.itertuples()}
 
 
-def _decode(mask, labels: dict) -> tuple:
-    if mask is None or (isinstance(mask, float) and math.isnan(mask)):
+def _decode(mask, labels: dict) -> tuple[str, ...] | None:
+    # Handle SQL NULLs across None, float NaN, and pandas nullable NA (e.g., pd.NA in pandas 3+).
+    if pd.isna(mask):
         return None
-    mask = int(mask)
-    return tuple(sorted({lab for bit, lab in labels.items() if mask & (1 << bit)}))
+    mask_int = int(mask)
+    # Bitwise test per known bit; avoids materializing full bitmask integer arrays in pandas.
+    return tuple(sorted({lab for bit, lab in labels.items() if mask_int & (1 << bit)}))
 
 
 def build_upset_frames(
@@ -71,7 +73,9 @@ def build_upset_frames(
     df = raw.copy()
     df["members"] = df["prefixes"].map(lambda m: _decode(m, labels))
     own = df["prefix"].map(lambda m: _decode(m, labels))
+    # Preserve "unknown" when a record has no own prefix bit set.
     df["own"] = own.map(lambda t: " / ".join(t) if t else "unknown")
+
 
     if include_unlinked:
         df["members"] = df["members"].map(lambda t: t if t is not None else (UNLINKED,))

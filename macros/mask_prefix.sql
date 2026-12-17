@@ -17,12 +17,11 @@ CREATE OR REPLACE MACRO get_prefix_mapping() AS TABLE (
 
         (12, 'P1629', 3, 'wikidata'),
 
-        (13, 'VBILL', 4, 'billboard artist'),
-        
+        (13, 'VBILL', 4, 'billboard artist')
     ) AS t(bit, value, big_source, label)
 );
 
--- unknown / NULL prefixes resolve to 0 (the scalar subquery alone would yield NULL)
+-- Unknown or NULL prefixes resolve to 0 so bitmask aggregations stay non-null by default.
 CREATE OR REPLACE MACRO get_prefix_bit(pass_prefix) AS (
     COALESCE(
         (
@@ -34,6 +33,10 @@ CREATE OR REPLACE MACRO get_prefix_bit(pass_prefix) AS (
     )
 );
 
+-- Return NULL when ':' is missing instead of slicing from the end of the string.
 CREATE OR REPLACE MACRO get_id_prefix(id) AS (
-    id[:strpos(id, ':') - 1]
+    CASE
+        WHEN strpos(id, ':') > 0 THEN id[:strpos(id, ':') - 1]
+        ELSE NULL
+    END
 );

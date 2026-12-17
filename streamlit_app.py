@@ -8,8 +8,10 @@ import streamlit as st
 # uv run streamlit run streamlit_app.py
 #
 # DATA: data/<TYPE>/dashboard_export_<type>.parquet (or flat data/), else
-# hf://datasets/jacobmgreer/in-sight/<TYPE>/. Macros in macros/ are synced from
-# in-SIGHT macros/bitmasks via in-SIGHT scripts/sync_dashboard.py; do not edit here.
+# hf://datasets/jacobmgreer/in-sound/<TYPE>/. 
+# 
+# Macros in macros/ are synced from
+# in-SOUND macros/bitmasks via in-SOUND scripts/sync_dashboard.py; do not edit here.
 
 st.set_page_config(
     page_title="In-SOUNDS",

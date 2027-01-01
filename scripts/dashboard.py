@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from scripts.engine import DIMENSIONS, get_engine_state
+from scripts.engine import DIMENSIONS, get_engine_state, is_local_dataset
 from scripts.upset import render_upset_tab
 
 # dimension key -> (tab label, column label, subheader)
@@ -295,6 +295,10 @@ def render_sidebar(engine: dict) -> dict:
 # =============================================================================
 
 def render_dashboard(entity: str):
+    if entity == "RELEASE" and not is_local_dataset("RELEASES"):
+        st.info("The Company view is only available when running locally with local Parquet exports.")
+        st.stop()
+
     engine = get_engine_state(entity)
 
     filters = render_sidebar(engine)

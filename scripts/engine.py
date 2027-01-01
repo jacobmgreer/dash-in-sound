@@ -17,7 +17,7 @@ HF_DATASET_ROOT = "hf://datasets/jacobmgreer/in-sound"
 LOCAL_DATA_ROOT = os.environ.get("INSOUND_DATA_ROOT", "data")
 MACRO_DIR = "macros"
 
-ENTITIES = ("RELEASE", "MASTER")
+ENTITIES = ("RELEASE", "MASTER", "ARTIST", "LABEL")
 
 # (dimension key, dim table, mapping macro, numeric values)
 DIMENSIONS = {

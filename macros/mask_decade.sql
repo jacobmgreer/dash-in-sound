@@ -15,6 +15,8 @@ CREATE OR REPLACE MACRO get_decade_mapping() AS TABLE (
         (11, 1910),
         (12, 1900),
         (13, 1890),
-        (14, 1880)
+        (14, 1880),
+        (15, 1870),
+        (16, 1860)
     ) AS t(bit, value)
 );

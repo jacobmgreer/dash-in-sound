@@ -13,8 +13,8 @@ TAB_LABELS = {
 
 # graph label -> comp mapping name
 GRAPHS = {
-    "Artifact": "artifact",
     "Base": "crowd",
+    "Artifact": "artifact",
     "Proposed": "discovery",
 }
 

@@ -295,8 +295,8 @@ def render_sidebar(engine: dict) -> dict:
 # =============================================================================
 
 def render_dashboard(entity: str):
-    if entity == "RELEASE" and not is_local_dataset("RELEASES"):
-        st.info("The Company view is only available when running locally with local Parquet exports.")
+    if entity == "RELEASE" and not is_local_dataset("RELEASE"):
+        st.info("The RELEASE view is only available when running locally with local Parquet exports.")
         st.stop()
 
     engine = get_engine_state(entity)
